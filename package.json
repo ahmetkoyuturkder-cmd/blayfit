@@ -1,0 +1,15 @@
+{
+  "name": "blay-termfit",
+  "version": "0.1.1",
+  "description": "Fit multiline build logs into a terminal rectangle while keeping the command and failure visible.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.js",
+  "types": "./index.d.ts",
+  "files": ["index.js", "index.d.ts", "cli.js"],
+  "bin": {"blay-termfit": "./cli.js"},
+  "engines": {"node": ">=22"},
+  "scripts": {"test": "node --test", "demo": "node demo.js"},
+  "dependencies": {"cli-truncate": "^6.2.1"},
+  "devDependencies": {"string-width": "^8.3.0"}
+}
