@@ -1,6 +1,6 @@
 {
   "name": "blayfit",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "repository": {"type":"git","url":"git+https://github.com/ahmetkoyuturkder-cmd/blayfit.git"},
   "homepage": "https://github.com/ahmetkoyuturkder-cmd/blayfit#readme",
   "description": "Fit multiline build logs into a terminal rectangle while keeping the command and failure visible.",

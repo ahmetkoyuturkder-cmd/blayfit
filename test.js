@@ -91,3 +91,11 @@ test('CLI handles piped input', () => {
   assert.equal(r.status, 0, r.stderr);
   assert.equal(r.stdout,'ab…ef\nend\n');
 });
+
+test('CLI waits for a pipe larger than the OS buffer', () => {
+  const r = spawnSync(process.execPath, ['cli.js', '80', '6'], {
+    input: 'build\n' + 'abc\n'.repeat(262144) + 'done\n', encoding: 'utf8', timeout: 10000
+  });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /^build\n.*\nabc\nabc\nabc\ndone\n$/);
+});

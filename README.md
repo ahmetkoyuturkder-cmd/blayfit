@@ -40,6 +40,10 @@ Build failed (exit 1)
 
 Each dimension must be a positive safe integer. The CLI defaults to terminal width (80 when piped) and 10 rows. For one row the last line wins; two keep the first and last. Longer summaries reserve a gap marker. With at least five rows, a buried diagnostic (Error, Exception, fatal, FAIL, TS codes) can replace the tail with diagnostic context. Simple GitHub Actions `::error` lines become plain text; escaped metadata is not decoded. Matching is heuristic. Keep full logs.
 
+### Changes in 0.1.4
+
+Fixed `EAGAIN` when reading large or slow pipes on macOS. The CLI still buffers input until EOF.
+
 ### Changes in 0.1.2
 
 The summarizer prefers a diagnostic over common npm footer lines such as `npm error code 1`. For shortened Python tracebacks it can show the nearest `File` location within three lines before an exception, for example `lib/pay.py:32 ValueError: bad input`.
