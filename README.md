@@ -1,9 +1,16 @@
-# Blay TermFit
+# blayfit
 
 Keep a build failure visible after cleanup pushes it off screen. Fit a **completed** log into a fixed number of terminal columns and rows. Node 22+, ESM, TypeScript declarations included.
 
 ```sh
-npx blay-termfit 80 6 < build.log
+npx blayfit 80 6 < build.log
+```
+
+Install globally for the `blayfit` command:
+
+```sh
+npm install -g blayfit
+blayfit 80 6 < build.log
 ```
 
 From a source checkout:
@@ -16,7 +23,7 @@ node cli.js 40 6 < build.log
 ```
 
 ```js
-import fit from 'blay-termfit';
+import fit from 'blayfit';
 const summary = fit(log, 40, 6);
 ```
 
@@ -35,7 +42,7 @@ Each dimension must be a positive safe integer. The CLI defaults to terminal wid
 
 ### Changes in 0.1.2
 
-TermFit now prefers a diagnostic over common npm footer lines such as `npm error code 1`. For shortened Python tracebacks it can show the nearest `File` location within three lines before an exception, for example `lib/pay.py:32 ValueError: bad input`.
+The summarizer prefers a diagnostic over common npm footer lines such as `npm error code 1`. For shortened Python tracebacks it can show the nearest `File` location within three lines before an exception, for example `lib/pay.py:32 ValueError: bad input`.
 
 ANSI formatting is stripped. Tabs become two spaces. Only the last carriage-return update on each line survives. [cli-truncate](https://github.com/sindresorhus/cli-truncate) (MIT, Sindre Sorhus) handles middle truncation per line. Actual glyph widths vary by terminal.
 
@@ -43,11 +50,11 @@ The CLI buffers stdin to EOF. Use bounded input. It does not redact secrets or n
 
 ## Local integration
 
-Run `npm pack` here, then `npm install /absolute/path/to/blay-termfit-0.1.2.tgz` in a consuming project. No public package is required. To keep a command's exit status, run the summarizer separately on a saved log:
+Run `npm install blayfit` in a consuming project. To keep a command's exit status, run the summarizer separately on a saved log:
 
 ```bash
 status=0
 npm run build > build.log 2>&1 || status=$?
-node cli.js 80 12 < build.log
+npx blayfit 80 12 < build.log
 exit "$status"
 ```

@@ -1,4 +1,4 @@
-# Blay TermFit — 27 Aralık 2026
+# blayfit — 27 Aralık 2026
 
 **Karar:** İlk denemeyi Node.js test raporlarıyla yap. Hedef, hata mesajının temizlik satırlarının altında kaldığı durumlarda kullanıcıya dosya ve satırı ilk bakışta göstermek. Aylık 200 bin npm indirmesi yüksek bir dağıtım hedefi. Henüz kullanıcı, entegrasyon veya kabul taahhüdü yok.
 

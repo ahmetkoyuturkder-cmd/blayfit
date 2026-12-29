@@ -3,6 +3,15 @@ import assert from 'node:assert/strict';
 import width from 'string-width';
 import {spawnSync} from 'node:child_process';
 import fit from './index.js';
+import {readFileSync} from 'node:fs';
+
+test('blayfit package exposes the documented command', () => {
+  const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url)));
+  assert.equal(pkg.name, 'blayfit');
+  const help = spawnSync(process.execPath, [pkg.bin.blayfit, '--help'], {encoding:'utf8'});
+  assert.equal(help.status, 0);
+  assert.match(help.stdout, /\| blayfit \[columns\] \[rows\]/);
+});
 
 test('npm summaries do not displace actionable diagnostics', () => {
   for (const message of ['Error: missing schema', 'src/pay.ts:72:8 error TS2322: wrong type', 'FAIL test/login.js']) {
