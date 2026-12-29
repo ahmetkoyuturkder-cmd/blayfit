@@ -4,6 +4,30 @@ import width from 'string-width';
 import {spawnSync} from 'node:child_process';
 import fit from './index.js';
 
+test('npm summaries do not displace actionable diagnostics', () => {
+  for (const message of ['Error: missing schema', 'src/pay.ts:72:8 error TS2322: wrong type', 'FAIL test/login.js']) {
+    const log = `build\nsetup\n${message}\n${'cleanup\n'.repeat(10)}npm error code 1\nnpm error command failed`;
+    const result = fit(log, 80, 5).split('\n');
+    assert.equal(result.length, 5);
+    assert.equal(result[2], message);
+    assert.equal(result.at(-1), 'npm error command failed');
+  }
+});
+
+test('a substantive npm error is retained even with a later npm footer', () => {
+  const log = `install\nsetup\nnpm error code ERESOLVE\n${'cleanup\n'.repeat(10)}npm ERR! code 1`;
+  assert.match(fit(log, 80, 6), /ERESOLVE/);
+});
+
+test('Python traceback keeps the innermost location with the exception', () => {
+  const log = `python main.py\nTraceback (most recent call last):\n  File "main.py", line 4, in main\n    run()\n  File "lib/pay.py", line 32, in run\n    int(value)\nValueError: bad input\n${'cleanup\n'.repeat(10)}npm error code 1`;
+  for (const rows of [5, 6, 8]) {
+    const summary = fit(log, 80, rows);
+    assert.match(summary, /lib\/pay\.py:32 ValueError: bad input/);
+    assert.ok(summary.split('\n').length <= rows);
+  }
+});
+
 test('TypeScript library names do not displace the compiler diagnostic', () => {
   const log = 'tsc\npay.ts(1,7): error TS2322: bad type\nlib.esnext.error.d.ts\na\nb\nc\nd\nexit 2';
   assert.match(fit(log, 80, 5), /pay\.ts\(1,7\): error TS2322/);

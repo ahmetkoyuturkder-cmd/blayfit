@@ -1,6 +1,8 @@
 {
   "name": "blay-termfit",
-  "version": "0.1.1",
+  "version": "0.1.2",
+  "repository": "github:ahmetkoyuturkder-cmd/blayterm-fit",
+  "homepage": "https://github.com/ahmetkoyuturkder-cmd/blayterm-fit#readme",
   "description": "Fit multiline build logs into a terminal rectangle while keeping the command and failure visible.",
   "license": "MIT",
   "type": "module",
